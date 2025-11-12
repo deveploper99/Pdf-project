@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#fff"
+    tools:context=".view.MainActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/startGuid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05"/>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/endGuid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintTop"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="#9C5CFA"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" >
+
+        <ImageView
+            android:id="@+id/menu"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="32dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/menu" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Documents Reader"
+            android:textColor="#fff"
+            android:textSize="22.sp"
+            app:layout_constraintBottom_toBottomOf="@+id/menu"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/menu"
+            app:layout_constraintTop_toTopOf="@+id/menu" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
+        android:layout_height="600dp"
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="#fff"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="10dp"
+        app:layout_constraintStart_toStartOf="@id/startGuid"
+        app:layout_constraintEnd_toEndOf="@id/endGuid"
+        app:layout_constraintTop_toBottomOf="@+id/constraintTop">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_marginTop="10dp"
+                android:id="@+id/titleTep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22.sp"
+                android:layout_gravity="center_horizontal"
+                android:textColor="@color/black"
+                android:text="Document Files" />
+
+            <!-- First row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:weightSum="3"
+                android:layout_marginTop="20dp"
+                android:background="#FFFFFF">
+
+                <!-- All files -->
+                <LinearLayout
+                    android:id="@+id/box_all_files"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_all_files"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/selected" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_all_files"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="All files"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- PDF files -->
+                <LinearLayout
+                    android:id="@+id/box_pdf"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_pdf"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_pdf_icon" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_pdf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PDF"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- PPT files -->
+                <LinearLayout
+                    android:id="@+id/box_ppt"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_ppt"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ppt_fiel" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_ppt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PPT"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Second row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:weightSum="3"
+                android:layout_marginTop="20dp"
+                android:background="#FFFFFF">
+
+                <!-- Word files -->
+                <LinearLayout
+                    android:id="@+id/box_word"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_word"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/worldfile" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_word"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Word"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- Excel files -->
+                <LinearLayout
+                    android:id="@+id/box_excel"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_excel"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/excel" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_excel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Excel"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- Sheets files -->
+                <LinearLayout
+                    android:id="@+id/box_sheets"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_sheets"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/sheets" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_sheets"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sheets"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Third row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:weightSum="3"
+                android:layout_marginTop="20dp"
+                android:background="#FFFFFF">
+
+                <!-- Text files -->
+                <LinearLayout
+                    android:id="@+id/box_text"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_text"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/textfile" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Text"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- Zip files -->
+                <LinearLayout
+                    android:id="@+id/box_zip"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_zip"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/zip" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_zip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Zip"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- PPT file duplicate -->
+                <LinearLayout
+                    android:id="@+id/box_sheet_dup"
+                    android:layout_width="0dp"
+                    android:layout_height="130dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/item_box"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        android:background="@drawable/circle_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/icon_sheet_dup"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ppt_fiel" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/text_sheet_dup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sheet"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
